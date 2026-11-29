@@ -1,48 +1,45 @@
-# Asimi privacy notice
+# Asimi Privacy Notice
 
-[English](PRIVACY.md) · [简体中文](PRIVACY.zh-CN.md)
+English · [简体中文](PRIVACY.zh-CN.md)
 
-Asimi stores configuration and activity records locally by default. Configuring an external AI service enables requests to your selected service address. Review the outgoing content and the provider's data policies before sending it.
+Asimi is local-first by design. Conversations, memories, skills, workspace checkpoints, and audit records stay on your computer by default. Network requests to an AI provider happen only after you configure an API key or compatible endpoint.
 
-## Local storage
+## 1. Local Storage
 
-| Content | Storage and purpose |
+| Content | Storage & Purpose |
 | --- | --- |
-| Language, theme, provider and model settings | Local configuration and database state |
-| Conversations and messages | Local history for continuing conversations |
-| Workspaces, tasks, approvals, execution, verification and audit records | Local records for progress and recovery |
-| Imported attachments and runtime logs | Local files that may contain user content or diagnostics |
-| Saved API keys | Protected with the current Windows account's DPAPI |
+| Language, theme, provider & model settings | Stored locally in SQLite to restore workspace preferences |
+| Conversations, memories & personal skills | Stored locally for continuity, memory optimization, and auto-extracted skills |
+| Official read-only skill cache | Cached locally in `official_skill_catalog` with your local enable/disable toggles |
+| Workspaces, tool approvals, file checkpoints & audit logs | Stored locally for diff review, one-click rollback, and traceability |
+| Imported attachments & runtime logs | Stored locally; may contain user content or diagnostic details |
+| Saved API keys | Encrypted using the current Windows account's **DPAPI** |
 
-The default profile is `%LOCALAPPDATA%\Asimi`. The database is `asimi.db`, and the process lock is `asimi.lock`. Check **Settings → About** for the actual location, or use `--data-dir` for a separate profile.
+The default profile directory is `%LOCALAPPDATA%\Asimi` (database `asimi.db`, lock file `asimi.lock`). Check **Settings → About** for the active location or launch with `--data-dir` for an isolated profile.
 
-DPAPI protects saved credentials. Conversations, attachments and logs can contain readable data accessible to processes or accounts with the corresponding filesystem permissions.
+> DPAPI protects saved API keys. Conversations, local databases, attachments, and logs remain readable to local processes or Windows accounts with filesystem access to your profile directory.
 
-## Network transmission
+## 2. Network Transmission
 
-| Operation | Content and destination |
+| Operation | What Is Sent & Destination |
 | --- | --- |
-| Provider connection test | A short prompt sent to the configured provider, potentially consuming service credit |
-| Real AI conversation | The prompt, relevant history and selected attachments sent to the selected model service |
-| Agent task | Previewed project source, goals and relevant test output sent after confirmation |
-| Screenshot analysis | The selected display or region sent after preview, redaction and separate confirmation |
+| Provider connection test | A minimal test request sent to your configured provider / gateway |
+| AI conversations & agent loop | Your prompt, relevant history, matched memory/skill instructions, and workspace tool results sent directly to your configured provider / gateway |
+| Screenshot analysis | Selected screen or region sent only after explicit permission and optional redaction |
+| Official skills catalog sync | Public `GET https://asimi.work/api/skills/official/manifest.json` using `ETag` (`If-None-Match`); verified locally with an embedded Ed25519 public key. **No user prompts, files, memories, or identifiers are sent.** Offline and intranet environments silently fall back to the local cache |
 
-Offline exercises use local features. Real model requests contact the configured service. Verify the service operator and address when using a custom endpoint.
+## 3. Third-Party Services
 
-## Third-party services
+AI providers and custom gateways govern their own pricing, model capabilities, and data-retention policies. You manage your own API keys and provider billing. When routing through a corporate proxy or custom gateway, requests pass through that gateway.
 
-Providers govern their pricing, capabilities, retention and data handling. Users manage their own API keys and service charges. Requests to a custom gateway also pass through that gateway.
+Third-party runtime and dependency notices are listed in [THIRD-PARTY-NOTICES.md](docs/release/THIRD-PARTY-NOTICES.md).
 
-Asimi depends on installed WebView2 and Windows runtimes. Applicable components and notices are documented with the release. [Third-party notices](docs/release/THIRD-PARTY-NOTICES.md)
+## 4. Backups, Upgrades & Deletion
 
-## Backups, upgrades and deletion
+- Close all running Asimi instances before backing up `%LOCALAPPDATA%\Asimi`.
+- Restoring a profile on a different Windows account or computer requires re-entering DPAPI-protected API keys.
+- Uninstalling Asimi preserves `%LOCALAPPDATA%\Asimi`. Deleting that directory permanently removes local conversations, memories, checkpoints, personal skills, and logs. See [UPGRADE-GUIDE.md](docs/release/UPGRADE-GUIDE.md).
 
-Close all instances using a profile before backing it up. Restoring it under another Windows account or on another computer may require entering API keys again.
+## 5. Reporting Issues & Vulnerabilities
 
-For an older profile, back up and copy its contents into the new location before opening it. Asimi checks the legacy process lock, SQLite integrity and checkpoint state before renaming the old database file. When both database names exist, the current `asimi.db` is used. [Upgrade guide](docs/release/UPGRADE-GUIDE.md)
-
-Deleting a profile removes its settings, history, tasks, logs and attachments. Verify the actual path and backup before clearing it. Development fixtures and caches have their own locations under the source checkout. [Contributing](CONTRIBUTING.md)
-
-## Feedback and security
-
-Redact credentials, private code, personal paths, conversations and sensitive image content before sharing diagnostics. Report vulnerabilities privately with isolated test data. [Security reporting](SECURITY.md)
+Always redact API keys, private code, personal file paths, and sensitive screenshots before posting public issues. Report security issues privately via [SECURITY.md](SECURITY.md).

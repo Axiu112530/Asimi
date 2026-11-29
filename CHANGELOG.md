@@ -1,5 +1,16 @@
 # Changelog
 
+All notable changes to Asimi are documented in this file.
+
+## Asimi 1.0.0
+
+- **Native Anthropic Messages API (Default)**: Added first-class `/v1/messages` support with Prompt Caching (`cache_control`), streaming tool use, and automatic intranet proxy fallback when a custom gateway rejects `cache_control`. Retained OpenAI Chat Completions and Responses APIs as secondary protocols.
+- **Updated Provider Presets**: Refreshed built-in presets (Claude, DeepSeek, Kimi, GLM, Qwen, OpenAI, Gemini) with latest-generation models and native Anthropic endpoints where supported.
+- **Unified Tool-Calling Agent Loop**: Added workspace file & shell tools (`list_dir`, `read_file`, `grep_search`, `edit_file`, `write_file`, `run_shell`, `web_fetch`), trust mode toggle (**Auto-execute** / **Confirm every step**), dangerous shell command approvals, live collapsible Diff cards, and SQLite automatic rollback checkpoints.
+- **Memory Optimizer**: Added automatic confidence-based memory deduplication, noise filtering, and promotion of repeated preferences to long-term memory, alongside streamlined single-row inline memory editing.
+- **Official & Auto-Extracted Skills**: Moved personal skill extraction to the backend self-evolution engine, added colored origin tags (`official`, `auto-generated`, `custom-write`, `custom-import`), enforced read-only protection on official skills, and added Ed25519-signed cloud sync via `asimi.work/api/skills/official/manifest.json` with `ETag` caching and silent offline/intranet fallback.
+- **Desktop UX & Packaging**: Balanced default startup window dimensions, redesigned the chat composer (`+` attachments, workspace selector pill, hover model picker next to Send), simplified Device → Screen permissions, and shipped clean `1.0.0` Windows x64 installer (`Asimi-Setup.exe`) and portable ZIP assets.
+
 ## Asimi 0.3.1
 
 - Distinguish the user's messages from Asimi's replies, including author labels and clearer styling.
@@ -21,19 +32,14 @@
 
 ## Asimi 0.2.1
 
-- Renamed the default profile to %LOCALAPPDATA%\Asimi, with asimi.db and asimi.lock.
+- Renamed the default profile to `%LOCALAPPDATA%\Asimi`, with `asimi.db` and `asimi.lock`.
 - Renamed the Go module, frontend package, helper executables, event channel and setup paths to Asimi naming.
 - Added guarded legacy database filename migration and retained legacy recovery and provider metadata reads.
 - Made English the default documentation language with separate Simplified Chinese documents.
-
 - Expanded the Chinese README with installation, provider setup, project tasks, local data, source builds and troubleshooting links.
 - Clarified MIT permissions, redistribution conditions, third-party terms and repository contribution permissions.
 - Standardized current product labels, Windows metadata and portable archive names as Asimi.
 - Updated the locale checker to include modular setup, project and computer-action translations.
-
-- Renamed the product to Asimi and the Windows portable launcher to `Asimi.exe`.
-- Updated installation, upgrade, privacy and release documentation.
-- Preserved compatibility with DeskPilot 0.2 and 0.2.1 data, including the existing default profile path.
 
 [Release report](docs/release/RELEASE-REPORT.md)
 
