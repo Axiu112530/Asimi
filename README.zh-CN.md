@@ -5,7 +5,7 @@
 <h1 align="center">Asimi</h1>
 
 <p align="center">
-  <strong>本地优先的 Windows AI 桌面智能体 —— 原生 Anthropic 协议、工作区工具执行、自进化记忆与技能系统。</strong>
+  <strong>本地优先的 Windows AI 桌面智能体 —— 可控的工作区工具执行、自进化记忆与技能系统。</strong>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 Asimi 基于 **Go + Wails 3 + Vue 3** 构建，将编程智能体的工作区执行能力与日常 AI 桌面助手融为一体，轻量、克制且可控：
 
 - **数据默认留在本地**：会话记录、项目上下文、记忆库、技能库、文件回滚检查点与审计记录全部保存在本机 SQLite（`%LOCALAPPDATA%\Asimi\asimi.db`），API Key 使用 **Windows DPAPI** 加密存储。
-- **原生 Anthropic 协议优先，兼顾 OpenAI 生态**：默认采用 Anthropic Messages（`/v1/messages`）协议，原生支持 Prompt Caching、流式工具调用与内网代理自动降级；同时完整保留 OpenAI Chat Completions / Responses 作为兼容次选。
+- **自由接入主流模型与内网网关**：内置 Claude、DeepSeek、Kimi、GLM、Qwen、OpenAI、Gemini 等常见供应商，同时支持自定义及企业内网兼容接口，对话栏内随时无感切换。
 - **可控的工作区工具闭环**：选定本地工作区后，支持目录浏览、文件读写与全文检索、终端命令执行、实时折叠 Diff 卡片、高危命令审批拦截以及 SQLite 一键回滚。
 - **自进化记忆与分级技能体系**：内置记忆优化器，按置信度与重复频率自动去重、过滤噪音并沉淀长期记忆；后端自动从真实对话习惯中提炼个人专属技能，同时支持从 `asimi.work` 拉取经 **Ed25519 签名验证**的官方只读技能。
 
@@ -47,7 +47,7 @@ Asimi 基于 **Go + Wails 3 + Vue 3** 构建，将编程智能体的工作区执
 
 | 模块 | 1.0.0 能力说明 |
 | --- | --- |
-| **多供应商与协议** | 预设 Claude、DeepSeek、Kimi、GLM、Qwen（原生 Anthropic 协议）及 OpenAI、Gemini 最新模型，支持企业内网自定义网关；输入框右侧支持悬停快捷切换供应商与模型。 |
+| **多供应商与模型切换** | 预设 Claude、DeepSeek、Kimi、GLM、Qwen、OpenAI、Gemini 最新模型，支持自定义与企业内网网关；输入框右侧悬停即可快捷切换供应商与模型。 |
 | **Agent 工具调用循环** | 内置 `list_dir`、`read_file`、`grep_search`、`edit_file`、`write_file`、`run_shell`、`web_fetch` 七大核心工具；支持「自动执行」与「每次确认」两种信任模式，高危终端命令强制弹窗审批。 |
 | **实时 Diff 与一键撤回** | 每次修改或覆盖工作区文件前自动写入本地检查点，对话卡片中直接预览变更并支持一键撤销恢复。 |
 | **智能记忆优化器** | 无需人工逐条审核：自动过滤临时寒暄与噪音、合并中英文重复条目，用户反复强调的偏好自动晋升为长期记忆，单次信息保持短期/项目作用域。 |
@@ -64,7 +64,7 @@ Asimi 基于 **Go + Wails 3 + Vue 3** 构建，将编程智能体的工作区执
 - **操作系统**：Windows 10 / 11 x64（已在 Windows 11 25H2 x64 完成实机验证）
 - **界面运行时**：Microsoft Edge WebView2 Evergreen Runtime（Windows 11 默认自带）
 - **运行权限**：普通 Windows 用户权限即可，无需管理员权限
-- **模型服务**：自备任意支持 Anthropic 或 OpenAI 协议的 API Key / 内网网关
+- **模型服务**：自备任意主流大模型 API Key 或自定义/企业内网网关
 
 ### 安装步骤
 

@@ -5,7 +5,7 @@
 <h1 align="center">Asimi</h1>
 
 <p align="center">
-  <strong>Local-first AI desktop agent for Windows — native Anthropic Messages protocol, workspace tool execution, self-evolving memory &amp; skills.</strong>
+  <strong>Local-first AI desktop agent for Windows — controlled workspace execution, self-evolving memory, and reusable skills.</strong>
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 Asimi brings coding-agent capabilities and everyday AI assistance together in a lightweight native Windows desktop app built with **Go + Wails 3 + Vue 3**:
 
 - **Your data stays on your machine**: conversations, project context, memories, skills, checkpoints, and audit logs are stored locally in SQLite (`%LOCALAPPDATA%\Asimi\asimi.db`). API keys are encrypted with **Windows DPAPI**.
-- **Anthropic Messages first, OpenAI compatible**: native `/v1/messages` support with Prompt Caching, streaming tool use, and automatic intranet proxy fallback; OpenAI Chat Completions and Responses APIs are preserved as secondary protocols.
+- **Bring your own models**: works with Claude, DeepSeek, Kimi, GLM, Qwen, OpenAI, Gemini, and custom or corporate intranet gateways — switch models on the fly right from the chat bar.
 - **Controlled workspace execution**: read, search, edit, write files, and run shell commands inside a selected workspace with live collapsible Diff cards, dangerous-command approval guards, and SQLite one-click rollback checkpoints.
 - **Self-evolving memory & skills**: automatic confidence-based memory deduplication and promotion, background extraction of personal reusable skills from conversations, plus Ed25519-verified read-only official skills synced from `asimi.work`.
 
@@ -47,7 +47,7 @@ Asimi brings coding-agent capabilities and everyday AI assistance together in a 
 
 | Area | What Asimi 1.0.0 Does |
 | --- | --- |
-| **Multi-Provider AI** | Native **Anthropic Messages** default for Claude, DeepSeek, Kimi, GLM, Qwen, and custom/intranet gateways; **OpenAI** and **Gemini** supported seamlessly with hover model switching right next to the Send button. |
+| **Multi-Provider AI** | Connect Claude, DeepSeek, Kimi, GLM, Qwen, OpenAI, Gemini, or custom/intranet gateways with your own API key; switch providers and models seamlessly right next to the Send button. |
 | **Tool-Calling Agent Loop** | Unified agent loop with `list_dir`, `read_file`, `grep_search`, `edit_file`, `write_file`, `run_shell`, and `web_fetch`. Switch between **Auto-execute** and **Confirm every step** trust modes, with automatic safety prompts for destructive commands. |
 | **Diff Preview & Rollback** | Every file modification creates an automatic SQLite checkpoint before writing, allowing instant one-click revert directly from the chat timeline. |
 | **Memory Optimizer** | Automatically filters transient noise, merges duplicates, and promotes repeated user preferences into long-term memory based on confidence and mention frequency — without manual review fatigue. |
